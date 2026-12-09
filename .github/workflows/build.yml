@@ -1,0 +1,21 @@
+name: Build Module Zip
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package module zip
+        run: |
+          VERSION=$(grep '^version=' module.prop | cut -d= -f2)
+          zip -r "HideOemUnlock-${VERSION}.zip" module.prop customize.sh post-fs-data.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HideOemUnlock
+          path: HideOemUnlock-*.zip

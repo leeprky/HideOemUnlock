@@ -1,0 +1,6 @@
+id=hide_oem_unlock
+name=Hide OEM Unlock
+version=v1.0
+versionCode=1
+author=local
+description=Hides the OEM unlocking toggle in Developer Options using resetprop without disabling the hardware unlock safety net.
